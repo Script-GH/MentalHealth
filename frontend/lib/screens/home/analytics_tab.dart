@@ -33,10 +33,10 @@ class _AnalyticsTabState extends State<AnalyticsTab> {
         ApiService.getAnalyticsInsights(),
       ]);
       setState(() {
-        _summary  = results[0];
-        _history  = (results[1] as Map)['check_ins'] ?? [];
+        _summary = results[0];
+        _history = (results[1] as Map)['check_ins'] ?? [];
         _insights = results[2];
-        _loading  = false;
+        _loading = false;
       });
     } catch (_) {
       setState(() => _loading = false);
@@ -47,14 +47,14 @@ class _AnalyticsTabState extends State<AnalyticsTab> {
   Widget build(BuildContext context) {
     if (_loading) return const Center(child: CircularProgressIndicator());
 
-    final summary    = _summary ?? {};
-    final avgMood    = (summary['avg_mood'] as num?)?.toDouble() ?? 0;
-    final avgEnergy  = (summary['avg_energy'] as num?)?.toDouble() ?? 0;
-    final avgStress  = (summary['avg_stress'] as num?)?.toDouble() ?? 0;
-    final weekly     = List<int>.from(summary['weekly_moods'] ?? List.filled(7, 0));
-    final trend      = summary['mood_trend'] ?? 'stable';
-    final lifts      = List<Map>.from(_insights?['lifts_you'] ?? []);
-    final weighs     = List<Map>.from(_insights?['weighs_on_you'] ?? []);
+    final summary = _summary ?? {};
+    final avgMood = (summary['avg_mood'] as num?)?.toDouble() ?? 0;
+    final avgEnergy = (summary['avg_energy'] as num?)?.toDouble() ?? 0;
+    final avgStress = (summary['avg_stress'] as num?)?.toDouble() ?? 0;
+    final weekly = List<int>.from(summary['weekly_moods'] ?? List.filled(7, 0));
+    final trend = summary['mood_trend'] ?? 'stable';
+    final lifts = List<Map>.from(_insights?['lifts_you'] ?? []);
+    final weighs = List<Map>.from(_insights?['weighs_on_you'] ?? []);
 
     // Build last-30-day history for calendar
     final calMap = <int, int>{};
@@ -68,7 +68,7 @@ class _AnalyticsTabState extends State<AnalyticsTab> {
 
     // Line chart spots (last 14)
     final reversed = _history.reversed.toList();
-    final spots    = <FlSpot>[];
+    final spots = <FlSpot>[];
     for (int i = 0; i < reversed.length && i < 14; i++) {
       spots.add(FlSpot(i.toDouble(), (reversed[i]['mood'] as int).toDouble()));
     }
@@ -78,29 +78,43 @@ class _AnalyticsTabState extends State<AnalyticsTab> {
       child: CustomScrollView(slivers: [
         SliverToBoxAdapter(
           child: Padding(
-            padding: EdgeInsets.fromLTRB(20, MediaQuery.of(context).padding.top + 16, 20, 0),
-            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            padding: EdgeInsets.fromLTRB(
+                20, MediaQuery.of(context).padding.top + 16, 20, 0),
+            child:
+                Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               Text('Insights', style: Theme.of(context).textTheme.displayLarge),
               const SizedBox(height: 4),
-              const Text('how you\'ve been', style: TextStyle(fontSize: 13, color: MindfulColors.ink3)),
+              const Text('how you\'ve been',
+                  style: TextStyle(fontSize: 13, color: MindfulColors.ink3)),
             ]),
           ),
         ),
         SliverPadding(
           padding: const EdgeInsets.fromLTRB(20, 20, 20, 100),
-          sliver: SliverList(delegate: SliverChildListDelegate([
+          sliver: SliverList(
+              delegate: SliverChildListDelegate([
             // Week/Month toggle
-            _SegControl(value: _range, options: const ['Week', 'Month'],
+            _SegControl(
+                value: _range,
+                options: const ['Week', 'Month'],
                 onChange: (v) => setState(() => _range = v)),
             const SizedBox(height: 14),
             // Avg stats row
             Row(children: [
-              _MiniStat(label: 'Avg mood',   value: avgMood.toStringAsFixed(1),
+              _MiniStat(
+                  label: 'Avg mood',
+                  value: avgMood.toStringAsFixed(1),
                   color: MindfulColors.moodColor(avgMood.round().clamp(1, 5))),
               const SizedBox(width: 10),
-              _MiniStat(label: 'Avg energy', value: avgEnergy.toStringAsFixed(1), color: MindfulColors.accent),
+              _MiniStat(
+                  label: 'Avg energy',
+                  value: avgEnergy.toStringAsFixed(1),
+                  color: MindfulColors.accent),
               const SizedBox(width: 10),
-              _MiniStat(label: 'Avg stress', value: avgStress.toStringAsFixed(1), color: MindfulColors.m2),
+              _MiniStat(
+                  label: 'Avg stress',
+                  value: avgStress.toStringAsFixed(1),
+                  color: MindfulColors.m2),
             ]),
             const SizedBox(height: 14),
             // Mood trend card
@@ -116,21 +130,32 @@ class _AnalyticsTabState extends State<AnalyticsTab> {
             const SizedBox(height: 14),
             // Lifts you
             if (lifts.isNotEmpty) ...[
-              _InfluenceCard(title: 'What tends to lift you', items: lifts, positive: true),
+              _InfluenceCard(
+                  title: 'What tends to lift you',
+                  items: lifts,
+                  positive: true),
               const SizedBox(height: 14),
             ],
             // Weighs on you
             if (weighs.isNotEmpty) ...[
-              _InfluenceCard(title: 'What tends to weigh on you', items: weighs, positive: false),
+              _InfluenceCard(
+                  title: 'What tends to weigh on you',
+                  items: weighs,
+                  positive: false),
               const SizedBox(height: 14),
             ],
             // History list
             if (_history.isEmpty)
               Padding(
                 padding: const EdgeInsets.only(top: 32),
-                child: Center(child: Text('No check-ins yet.\nComplete your first check-in to see insights.',
-                    textAlign: TextAlign.center,
-                    style: const TextStyle(color: MindfulColors.ink3, fontSize: 15, height: 1.5))),
+                child: Center(
+                    child: Text(
+                        'No check-ins yet.\nComplete your first check-in to see insights.',
+                        textAlign: TextAlign.center,
+                        style: const TextStyle(
+                            color: MindfulColors.ink3,
+                            fontSize: 15,
+                            height: 1.5))),
               )
             else
               _HistoryList(history: _history),
@@ -147,32 +172,45 @@ class _SegControl extends StatelessWidget {
   final String value;
   final List<String> options;
   final ValueChanged<String> onChange;
-  const _SegControl({required this.value, required this.options, required this.onChange});
+  const _SegControl(
+      {required this.value, required this.options, required this.onChange});
 
   @override
   Widget build(BuildContext context) => Container(
-    padding: const EdgeInsets.all(4),
-    decoration: BoxDecoration(color: MindfulColors.bg2, borderRadius: BorderRadius.circular(999)),
-    child: Row(children: options.map((o) {
-      final on = o == value;
-      return Expanded(child: GestureDetector(
-        onTap: () => onChange(o),
-        child: AnimatedContainer(
-          duration: const Duration(milliseconds: 150),
-          padding: const EdgeInsets.symmetric(vertical: 8),
-          decoration: BoxDecoration(
-            color: on ? MindfulColors.surface : Colors.transparent,
-            borderRadius: BorderRadius.circular(999),
-            boxShadow: on ? [BoxShadow(color: Colors.black.withOpacity(0.06), blurRadius: 6)] : [],
-          ),
-          child: Center(child: Text(o, style: TextStyle(
-            fontSize: 13, fontWeight: FontWeight.w600,
-            color: on ? MindfulColors.ink : MindfulColors.ink3,
-          ))),
-        ),
-      ));
-    }).toList()),
-  );
+        padding: const EdgeInsets.all(4),
+        decoration: BoxDecoration(
+            color: MindfulColors.bg2, borderRadius: BorderRadius.circular(999)),
+        child: Row(
+            children: options.map((o) {
+          final on = o == value;
+          return Expanded(
+              child: GestureDetector(
+            onTap: () => onChange(o),
+            child: AnimatedContainer(
+              duration: const Duration(milliseconds: 150),
+              padding: const EdgeInsets.symmetric(vertical: 8),
+              decoration: BoxDecoration(
+                color: on ? MindfulColors.surface : Colors.transparent,
+                borderRadius: BorderRadius.circular(999),
+                boxShadow: on
+                    ? [
+                        BoxShadow(
+                            color: Colors.black.withOpacity(0.06),
+                            blurRadius: 6)
+                      ]
+                    : [],
+              ),
+              child: Center(
+                  child: Text(o,
+                      style: TextStyle(
+                        fontSize: 13,
+                        fontWeight: FontWeight.w600,
+                        color: on ? MindfulColors.ink : MindfulColors.ink3,
+                      ))),
+            ),
+          ));
+        }).toList()),
+      );
 }
 
 // ── Mini stat tile ──────────────────────────────────────────────
@@ -180,19 +218,29 @@ class _SegControl extends StatelessWidget {
 class _MiniStat extends StatelessWidget {
   final String label, value;
   final Color color;
-  const _MiniStat({required this.label, required this.value, required this.color});
+  const _MiniStat(
+      {required this.label, required this.value, required this.color});
 
   @override
-  Widget build(BuildContext context) => Expanded(child: Container(
-    padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 14),
-    decoration: BoxDecoration(color: MindfulColors.surface, borderRadius: BorderRadius.circular(18)),
-    child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-      Text(label, style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w600,
-          color: MindfulColors.ink3, letterSpacing: 0.3)),
-      const SizedBox(height: 4),
-      Text(value, style: TextStyle(fontSize: 22, fontWeight: FontWeight.w700, color: color)),
-    ]),
-  ));
+  Widget build(BuildContext context) => Expanded(
+          child: Container(
+        padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 14),
+        decoration: BoxDecoration(
+            color: MindfulColors.surface,
+            borderRadius: BorderRadius.circular(18)),
+        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Text(label,
+              style: const TextStyle(
+                  fontSize: 11,
+                  fontWeight: FontWeight.w600,
+                  color: MindfulColors.ink3,
+                  letterSpacing: 0.3)),
+          const SizedBox(height: 4),
+          Text(value,
+              style: TextStyle(
+                  fontSize: 22, fontWeight: FontWeight.w700, color: color)),
+        ]),
+      ));
 }
 
 // ── Mood trend line card ────────────────────────────────────────
@@ -212,50 +260,67 @@ class _MoodTrendCard extends StatelessWidget {
 
     return Container(
       padding: const EdgeInsets.all(18),
-      decoration: BoxDecoration(color: MindfulColors.surface, borderRadius: BorderRadius.circular(22)),
+      decoration: BoxDecoration(
+          color: MindfulColors.surface,
+          borderRadius: BorderRadius.circular(22)),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Row(children: [
           Text('Mood trend', style: Theme.of(context).textTheme.titleMedium),
           const Spacer(),
           Icon(trendIcon, size: 16, color: MindfulColors.accentDeep),
           const SizedBox(width: 4),
-          Text(trendLabel, style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600,
-              color: MindfulColors.accentDeep)),
+          Text(trendLabel,
+              style: const TextStyle(
+                  fontSize: 13,
+                  fontWeight: FontWeight.w600,
+                  color: MindfulColors.accentDeep)),
         ]),
         const SizedBox(height: 14),
         SizedBox(
           height: 110,
           child: LineChart(LineChartData(
-            minY: 0.5, maxY: 5.5,
+            minY: 0.5,
+            maxY: 5.5,
             gridData: FlGridData(show: false),
             borderData: FlBorderData(show: false),
             titlesData: FlTitlesData(
               leftTitles: AxisTitles(sideTitles: SideTitles(showTitles: false)),
               topTitles: AxisTitles(sideTitles: SideTitles(showTitles: false)),
-              rightTitles: AxisTitles(sideTitles: SideTitles(showTitles: false)),
-              bottomTitles: AxisTitles(sideTitles: SideTitles(showTitles: false)),
+              rightTitles:
+                  AxisTitles(sideTitles: SideTitles(showTitles: false)),
+              bottomTitles:
+                  AxisTitles(sideTitles: SideTitles(showTitles: false)),
             ),
-            lineBarsData: [LineChartBarData(
-              spots: spots,
-              isCurved: true,
-              curveSmoothness: 0.35,
-              color: MindfulColors.accent,
-              barWidth: 2.5,
-              dotData: FlDotData(
-                show: true,
-                getDotPainter: (spot, pct, bar, idx) => FlDotCirclePainter(
-                  radius: idx == spots.length - 1 ? 5 : 3,
-                  color: idx == spots.length - 1 ? MindfulColors.accent : MindfulColors.surface,
-                  strokeColor: MindfulColors.accent,
-                  strokeWidth: 2.5,
+            lineBarsData: [
+              LineChartBarData(
+                spots: spots,
+                isCurved: true,
+                curveSmoothness: 0.35,
+                color: MindfulColors.accent,
+                barWidth: 2.5,
+                dotData: FlDotData(
+                  show: true,
+                  getDotPainter: (spot, pct, bar, idx) => FlDotCirclePainter(
+                    radius: idx == spots.length - 1 ? 5 : 3,
+                    color: idx == spots.length - 1
+                        ? MindfulColors.accent
+                        : MindfulColors.surface,
+                    strokeColor: MindfulColors.accent,
+                    strokeWidth: 2.5,
+                  ),
                 ),
-              ),
-              belowBarData: BarAreaData(show: true,
-                  gradient: LinearGradient(
-                    begin: Alignment.topCenter, end: Alignment.bottomCenter,
-                    colors: [MindfulColors.accent.withOpacity(0.18), MindfulColors.accent.withOpacity(0)],
-                  )),
-            )],
+                belowBarData: BarAreaData(
+                    show: true,
+                    gradient: LinearGradient(
+                      begin: Alignment.topCenter,
+                      end: Alignment.bottomCenter,
+                      colors: [
+                        MindfulColors.accent.withOpacity(0.18),
+                        MindfulColors.accent.withOpacity(0)
+                      ],
+                    )),
+              )
+            ],
           )),
         ),
         const SizedBox(height: 10),
@@ -265,8 +330,11 @@ class _MoodTrendCard extends StatelessWidget {
               : trend == 'declining'
                   ? "Things have felt heavier lately. Be gentle with yourself."
                   : "You've been holding steady. Small consistency counts.",
-          style: GoogleFonts.newsreader(fontSize: 15, fontStyle: FontStyle.italic,
-              color: MindfulColors.ink2, height: 1.45),
+          style: GoogleFonts.newsreader(
+              fontSize: 15,
+              fontStyle: FontStyle.italic,
+              color: MindfulColors.ink2,
+              height: 1.45),
         ),
       ]),
     );
@@ -284,36 +352,47 @@ class _WeeklyChart extends StatelessWidget {
     const days = ['M', 'T', 'W', 'T', 'F', 'S', 'S'];
     return Container(
       padding: const EdgeInsets.all(18),
-      decoration: BoxDecoration(color: MindfulColors.surface, borderRadius: BorderRadius.circular(22)),
+      decoration: BoxDecoration(
+          color: MindfulColors.surface,
+          borderRadius: BorderRadius.circular(22)),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Text('This week', style: Theme.of(context).textTheme.titleMedium),
         const SizedBox(height: 16),
         SizedBox(
           height: 100,
           child: BarChart(BarChartData(
-            maxY: 5, minY: 0,
+            maxY: 5,
+            minY: 0,
             gridData: FlGridData(show: false),
             borderData: FlBorderData(show: false),
             titlesData: FlTitlesData(
               leftTitles: AxisTitles(sideTitles: SideTitles(showTitles: false)),
               topTitles: AxisTitles(sideTitles: SideTitles(showTitles: false)),
-              rightTitles: AxisTitles(sideTitles: SideTitles(showTitles: false)),
-              bottomTitles: AxisTitles(sideTitles: SideTitles(
+              rightTitles:
+                  AxisTitles(sideTitles: SideTitles(showTitles: false)),
+              bottomTitles: AxisTitles(
+                  sideTitles: SideTitles(
                 showTitles: true,
                 getTitlesWidget: (v, _) => Padding(
                   padding: const EdgeInsets.only(top: 4),
                   child: Text(days[v.toInt()],
-                      style: const TextStyle(fontSize: 11, color: MindfulColors.ink3)),
+                      style: const TextStyle(
+                          fontSize: 11, color: MindfulColors.ink3)),
                 ),
               )),
             ),
             barGroups: List.generate(7, (i) {
               final val = weekly.length > i ? weekly[i].toDouble() : 0;
-              return BarChartGroupData(x: i, barRods: [BarChartRodData(
-                toY: val == 0 ? 0.25 : val,
-                color: val == 0 ? MindfulColors.bg2 : MindfulColors.moodColor(val.round()),
-                width: 22, borderRadius: BorderRadius.circular(7),
-              )]);
+              return BarChartGroupData(x: i, barRods: [
+                BarChartRodData(
+                  toY: (val == 0 ? 0.25 : val).toDouble(),
+                  color: val == 0
+                      ? MindfulColors.bg2
+                      : MindfulColors.moodColor(val.round()),
+                  width: 22,
+                  borderRadius: BorderRadius.circular(7),
+                )
+              ]);
             }),
           )),
         ),
@@ -334,31 +413,49 @@ class _MonthCalendar extends StatelessWidget {
     final now = DateTime.now();
     // Start from the beginning of the current month
     final firstOfMonth = DateTime(now.year, now.month, 1);
-    final startWeekday  = firstOfMonth.weekday % 7; // 0=Sun
-    final daysInMonth   = DateUtils.getDaysInMonth(now.year, now.month);
+    final startWeekday = firstOfMonth.weekday % 7; // 0=Sun
+    final daysInMonth = DateUtils.getDaysInMonth(now.year, now.month);
 
     return Container(
       padding: const EdgeInsets.all(18),
-      decoration: BoxDecoration(color: MindfulColors.surface, borderRadius: BorderRadius.circular(22)),
+      decoration: BoxDecoration(
+          color: MindfulColors.surface,
+          borderRadius: BorderRadius.circular(22)),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Row(children: [
           Text('Your month', style: Theme.of(context).textTheme.titleMedium),
           const Spacer(),
           // Legend
           Row(children: [
-            const Text('low ', style: TextStyle(fontSize: 11, color: MindfulColors.ink3)),
-            ...List.generate(5, (i) => Container(
-              width: 12, height: 12, margin: const EdgeInsets.only(right: 3),
-              decoration: BoxDecoration(color: MindfulColors.moodColor(i + 1), borderRadius: BorderRadius.circular(3)),
-            )),
-            const Text(' good', style: TextStyle(fontSize: 11, color: MindfulColors.ink3)),
+            const Text('low ',
+                style: TextStyle(fontSize: 11, color: MindfulColors.ink3)),
+            ...List.generate(
+                5,
+                (i) => Container(
+                      width: 12,
+                      height: 12,
+                      margin: const EdgeInsets.only(right: 3),
+                      decoration: BoxDecoration(
+                          color: MindfulColors.moodColor(i + 1),
+                          borderRadius: BorderRadius.circular(3)),
+                    )),
+            const Text(' good',
+                style: TextStyle(fontSize: 11, color: MindfulColors.ink3)),
           ]),
         ]),
         const SizedBox(height: 14),
         // Day-of-week header
-        Row(children: weekDays.map((d) => Expanded(child: Center(
-          child: Text(d, style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w600, color: MindfulColors.ink3)),
-        ))).toList()),
+        Row(
+            children: weekDays
+                .map((d) => Expanded(
+                        child: Center(
+                      child: Text(d,
+                          style: const TextStyle(
+                              fontSize: 11,
+                              fontWeight: FontWeight.w600,
+                              color: MindfulColors.ink3)),
+                    )))
+                .toList()),
         const SizedBox(height: 8),
         // Grid
         GridView.builder(
@@ -374,13 +471,20 @@ class _MonthCalendar extends StatelessWidget {
             final mood = calMap[daysAgo];
             return Container(
               decoration: BoxDecoration(
-                color: mood != null ? MindfulColors.moodColor(mood) : MindfulColors.bg2,
+                color: mood != null
+                    ? MindfulColors.moodColor(mood)
+                    : MindfulColors.bg2,
                 borderRadius: BorderRadius.circular(6),
               ),
-              child: Center(child: Text('$day', style: TextStyle(
-                fontSize: 10, fontWeight: FontWeight.w600,
-                color: mood != null ? Colors.white.withOpacity(0.85) : MindfulColors.ink3,
-              ))),
+              child: Center(
+                  child: Text('$day',
+                      style: TextStyle(
+                        fontSize: 10,
+                        fontWeight: FontWeight.w600,
+                        color: mood != null
+                            ? Colors.white.withOpacity(0.85)
+                            : MindfulColors.ink3,
+                      ))),
             );
           },
         ),
@@ -395,7 +499,8 @@ class _InfluenceCard extends StatelessWidget {
   final String title;
   final List<Map> items;
   final bool positive;
-  const _InfluenceCard({required this.title, required this.items, required this.positive});
+  const _InfluenceCard(
+      {required this.title, required this.items, required this.positive});
 
   static const _icons = {
     'Exercise': Icons.directions_run_rounded,
@@ -411,37 +516,50 @@ class _InfluenceCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final bg    = positive ? MindfulColors.accent100 : const Color(0xFFFFEDE8);
+    final bg = positive ? MindfulColors.accent100 : const Color(0xFFFFEDE8);
     final color = positive ? MindfulColors.m4 : MindfulColors.m1;
-    final chip  = positive ? '↑ mood' : '↓ mood';
+    final chip = positive ? '↑ mood' : '↓ mood';
     final chipBg = positive
         ? MindfulColors.accent.withOpacity(0.15)
         : MindfulColors.m1.withOpacity(0.12);
 
     return Container(
       padding: const EdgeInsets.all(18),
-      decoration: BoxDecoration(color: MindfulColors.surface, borderRadius: BorderRadius.circular(22)),
+      decoration: BoxDecoration(
+          color: MindfulColors.surface,
+          borderRadius: BorderRadius.circular(22)),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Text(title, style: Theme.of(context).textTheme.titleMedium),
         const SizedBox(height: 12),
         ...items.asMap().entries.map((e) {
-          final tag  = e.value['tag'] as String;
+          final tag = e.value['tag'] as String;
           final icon = _icons[tag] ?? Icons.label_outline_rounded;
           final last = e.key == items.length - 1;
           return Column(children: [
             Row(children: [
               Container(
-                width: 34, height: 34,
-                decoration: BoxDecoration(borderRadius: BorderRadius.circular(10), color: bg),
+                width: 34,
+                height: 34,
+                decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(10), color: bg),
                 child: Icon(icon, size: 18, color: color),
               ),
               const SizedBox(width: 12),
-              Expanded(child: Text(tag, style: const TextStyle(
-                  fontWeight: FontWeight.w500, color: MindfulColors.ink, fontSize: 15))),
+              Expanded(
+                  child: Text(tag,
+                      style: const TextStyle(
+                          fontWeight: FontWeight.w500,
+                          color: MindfulColors.ink,
+                          fontSize: 15))),
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-                decoration: BoxDecoration(color: chipBg, borderRadius: BorderRadius.circular(999)),
-                child: Text(chip, style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: color)),
+                decoration: BoxDecoration(
+                    color: chipBg, borderRadius: BorderRadius.circular(999)),
+                child: Text(chip,
+                    style: TextStyle(
+                        fontSize: 12,
+                        fontWeight: FontWeight.w600,
+                        color: color)),
               ),
             ]),
             if (!last) Divider(height: 18, color: MindfulColors.bg2),
@@ -459,46 +577,72 @@ class _HistoryList extends StatelessWidget {
   const _HistoryList({required this.history});
 
   @override
-  Widget build(BuildContext context) => Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-    Text('Recent check-ins', style: Theme.of(context).textTheme.titleMedium),
-    const SizedBox(height: 12),
-    ...history.take(10).map((ci) {
-      final mood = ci['mood'] as int;
-      final date = DateTime.tryParse(ci['created_at'] ?? '') ?? DateTime.now();
-      final tags = (ci['tags'] as String).split(',').where((t) => t.trim().isNotEmpty).toList();
-      return Container(
-        margin: const EdgeInsets.only(bottom: 10),
-        padding: const EdgeInsets.all(16),
-        decoration: BoxDecoration(color: MindfulColors.surface, borderRadius: BorderRadius.circular(18)),
-        child: Row(children: [
-          Container(
-            width: 42, height: 42,
-            decoration: BoxDecoration(shape: BoxShape.circle, color: MindfulColors.moodColor(mood)),
-            child: Center(child: Text(MindfulColors.moodLabel(mood)[0],
-                style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w700))),
-          ),
-          const SizedBox(width: 12),
-          Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Row(children: [
-              Text(MindfulColors.moodLabel(mood),
-                  style: const TextStyle(fontWeight: FontWeight.w600, color: MindfulColors.ink)),
-              const Spacer(),
-              Text(DateFormat('MMM d').format(date),
-                  style: const TextStyle(fontSize: 12, color: MindfulColors.ink3)),
+  Widget build(BuildContext context) =>
+      Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        Text('Recent check-ins',
+            style: Theme.of(context).textTheme.titleMedium),
+        const SizedBox(height: 12),
+        ...history.take(10).map((ci) {
+          final mood = ci['mood'] as int;
+          final date =
+              DateTime.tryParse(ci['created_at'] ?? '') ?? DateTime.now();
+          final tags = (ci['tags'] as String)
+              .split(',')
+              .where((t) => t.trim().isNotEmpty)
+              .toList();
+          return Container(
+            margin: const EdgeInsets.only(bottom: 10),
+            padding: const EdgeInsets.all(16),
+            decoration: BoxDecoration(
+                color: MindfulColors.surface,
+                borderRadius: BorderRadius.circular(18)),
+            child: Row(children: [
+              Container(
+                width: 42,
+                height: 42,
+                decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    color: MindfulColors.moodColor(mood)),
+                child: Center(
+                    child: Text(MindfulColors.moodLabel(mood)[0],
+                        style: const TextStyle(
+                            color: Colors.white, fontWeight: FontWeight.w700))),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                  child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                    Row(children: [
+                      Text(MindfulColors.moodLabel(mood),
+                          style: const TextStyle(
+                              fontWeight: FontWeight.w600,
+                              color: MindfulColors.ink)),
+                      const Spacer(),
+                      Text(DateFormat('MMM d').format(date),
+                          style: const TextStyle(
+                              fontSize: 12, color: MindfulColors.ink3)),
+                    ]),
+                    if (tags.isNotEmpty)
+                      Padding(
+                          padding: const EdgeInsets.only(top: 3),
+                          child: Text(tags.join(' · '),
+                              style: const TextStyle(
+                                  fontSize: 12, color: MindfulColors.ink3))),
+                    if ((ci['ai_reflection'] as String?)?.isNotEmpty == true)
+                      Padding(
+                          padding: const EdgeInsets.only(top: 5),
+                          child: Text('"${ci['ai_reflection']}"',
+                              style: GoogleFonts.newsreader(
+                                  fontSize: 14,
+                                  fontStyle: FontStyle.italic,
+                                  color: MindfulColors.ink2,
+                                  height: 1.3),
+                              maxLines: 2,
+                              overflow: TextOverflow.ellipsis)),
+                  ])),
             ]),
-            if (tags.isNotEmpty)
-              Padding(padding: const EdgeInsets.only(top: 3),
-                  child: Text(tags.join(' · '),
-                      style: const TextStyle(fontSize: 12, color: MindfulColors.ink3))),
-            if ((ci['ai_reflection'] as String?)?.isNotEmpty == true)
-              Padding(padding: const EdgeInsets.only(top: 5),
-                  child: Text('"${ci['ai_reflection']}"',
-                      style: GoogleFonts.newsreader(fontSize: 14, fontStyle: FontStyle.italic,
-                          color: MindfulColors.ink2, height: 1.3),
-                      maxLines: 2, overflow: TextOverflow.ellipsis)),
-          ])),
-        ]),
-      );
-    }),
-  ]);
+          );
+        }),
+      ]);
 }

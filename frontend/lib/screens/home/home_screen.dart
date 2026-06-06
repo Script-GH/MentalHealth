@@ -42,7 +42,8 @@ class _HomeScreenState extends State<HomeScreen> {
       body: IndexedStack(
         index: _tab,
         children: [
-          DashboardTab(key: _dashKey, onLogout: _logout, onCheckIn: _openCheckIn),
+          DashboardTab(
+              key: _dashKey, onLogout: _logout, onCheckIn: _openCheckIn),
           const JournalScreen(),
           const AnalyticsTab(),
           ProfileScreen(onLogout: _logout),
@@ -61,7 +62,8 @@ class _BottomNav extends StatelessWidget {
   final int selected;
   final ValueChanged<int> onSelect;
   final VoidCallback onFab;
-  const _BottomNav({required this.selected, required this.onSelect, required this.onFab});
+  const _BottomNav(
+      {required this.selected, required this.onSelect, required this.onFab});
 
   @override
   Widget build(BuildContext context) {
@@ -76,31 +78,60 @@ class _BottomNav extends StatelessWidget {
           height: 60,
           child: Row(
             children: [
-              _NavItem(icon: Icons.home_outlined, activeIcon: Icons.home_rounded,
-                  label: 'Today',    index: 0, selected: selected, onTap: onSelect),
-              _NavItem(icon: Icons.book_outlined, activeIcon: Icons.book_rounded,
-                  label: 'Journal',  index: 1, selected: selected, onTap: onSelect),
+              _NavItem(
+                  icon: Icons.home_outlined,
+                  activeIcon: Icons.home_rounded,
+                  label: 'Today',
+                  index: 0,
+                  selected: selected,
+                  onTap: onSelect),
+              _NavItem(
+                  icon: Icons.book_outlined,
+                  activeIcon: Icons.book_rounded,
+                  label: 'Journal',
+                  index: 1,
+                  selected: selected,
+                  onTap: onSelect),
               // Centre FAB
               Expanded(
                 child: GestureDetector(
                   onTap: onFab,
-                  child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
-                    Container(
-                      width: 48, height: 48,
-                      decoration: BoxDecoration(
-                        shape: BoxShape.circle,
-                        color: MindfulColors.accent,
-                        boxShadow: [BoxShadow(color: MindfulColors.accent.withOpacity(0.35), blurRadius: 12, offset: const Offset(0, 4))],
-                      ),
-                      child: const Icon(Icons.add_rounded, color: Colors.white, size: 26),
-                    ),
-                  ]),
+                  child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Container(
+                          width: 48,
+                          height: 48,
+                          decoration: BoxDecoration(
+                            shape: BoxShape.circle,
+                            color: MindfulColors.accent,
+                            boxShadow: [
+                              BoxShadow(
+                                  color: MindfulColors.accent.withOpacity(0.35),
+                                  blurRadius: 12,
+                                  offset: const Offset(0, 4))
+                            ],
+                          ),
+                          child: const Icon(Icons.add_rounded,
+                              color: Colors.white, size: 26),
+                        ),
+                      ]),
                 ),
               ),
-              _NavItem(icon: Icons.bar_chart_outlined, activeIcon: Icons.bar_chart_rounded,
-                  label: 'Insights', index: 2, selected: selected, onTap: onSelect),
-              _NavItem(icon: Icons.person_outline_rounded, activeIcon: Icons.person_rounded,
-                  label: 'You',      index: 3, selected: selected, onTap: onSelect),
+              _NavItem(
+                  icon: Icons.bar_chart_outlined,
+                  activeIcon: Icons.bar_chart_rounded,
+                  label: 'Insights',
+                  index: 2,
+                  selected: selected,
+                  onTap: onSelect),
+              _NavItem(
+                  icon: Icons.person_outline_rounded,
+                  activeIcon: Icons.person_rounded,
+                  label: 'You',
+                  index: 3,
+                  selected: selected,
+                  onTap: onSelect),
             ],
           ),
         ),
@@ -114,8 +145,13 @@ class _NavItem extends StatelessWidget {
   final String label;
   final int index, selected;
   final ValueChanged<int> onTap;
-  const _NavItem({required this.icon, required this.activeIcon, required this.label,
-      required this.index, required this.selected, required this.onTap});
+  const _NavItem(
+      {required this.icon,
+      required this.activeIcon,
+      required this.label,
+      required this.index,
+      required this.selected,
+      required this.onTap});
 
   @override
   Widget build(BuildContext context) {
@@ -128,10 +164,12 @@ class _NavItem extends StatelessWidget {
           Icon(on ? activeIcon : icon,
               color: on ? MindfulColors.accent : MindfulColors.ink3, size: 23),
           const SizedBox(height: 3),
-          Text(label, style: TextStyle(
-            fontSize: 11, fontWeight: FontWeight.w600,
-            color: on ? MindfulColors.accent : MindfulColors.ink3,
-          )),
+          Text(label,
+              style: TextStyle(
+                fontSize: 11,
+                fontWeight: FontWeight.w600,
+                color: on ? MindfulColors.accent : MindfulColors.ink3,
+              )),
         ]),
       ),
     );
