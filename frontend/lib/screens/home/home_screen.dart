@@ -44,7 +44,7 @@ class _HomeScreenState extends State<HomeScreen> {
         children: [
           DashboardTab(
               key: _dashKey, onLogout: _logout, onCheckIn: _openCheckIn),
-          const JournalScreen(),
+          const ChatScreen(),
           const AnalyticsTab(),
           ProfileScreen(onLogout: _logout),
         ],
@@ -86,9 +86,9 @@ class _BottomNav extends StatelessWidget {
                   selected: selected,
                   onTap: onSelect),
               _NavItem(
-                  icon: Icons.book_outlined,
-                  activeIcon: Icons.book_rounded,
-                  label: 'Journal',
+                  icon: Icons.chat_bubble_outline,
+                  activeIcon: Icons.chat_bubble_rounded,
+                  label: 'Chat',
                   index: 1,
                   selected: selected,
                   onTap: onSelect),
