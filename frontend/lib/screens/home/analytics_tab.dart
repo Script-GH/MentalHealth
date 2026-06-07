@@ -308,7 +308,7 @@ class _WeeklyChart extends StatelessWidget {
               )),
             ),
             barGroups: List.generate(7, (i) {
-              final val = weekly.length > i ? weekly[i].toDouble() : 0;
+              final val = weekly.length > i ? weekly[i].toDouble() : 0.0;
               return BarChartGroupData(x: i, barRods: [BarChartRodData(
                 toY: val == 0 ? 0.25 : val,
                 color: val == 0 ? MindfulColors.bg2 : MindfulColors.moodColor(val.round()),

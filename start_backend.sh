@@ -7,6 +7,18 @@ if [ ! -f .env ]; then
   echo "Created .env — add your GROQ_API_KEY to backend/.env"
 fi
 
-pip3 install fastapi uvicorn sqlalchemy "python-jose[cryptography]" bcrypt python-multipart httpx python-dotenv -q
+# Create virtual environment if it doesn't exist
+if [ ! -d "venv" ]; then
+  echo "Creating Python virtual environment (venv)..."
+  python3 -m venv venv
+fi
 
-python3 -m uvicorn main:app --host 127.0.0.1 --port 8000 --reload
+# Activate virtual environment
+source venv/bin/activate
+
+# Install dependencies inside the virtual environment
+echo "Installing/updating dependencies..."
+pip install -r requirements.txt -q
+
+# Run backend
+python3 -m uvicorn main:app --host 0.0.0.0 --port 8000 --reload

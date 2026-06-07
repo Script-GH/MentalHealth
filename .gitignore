@@ -1,0 +1,13 @@
+# Python venv and caching
+backend/venv/
+**/__pycache__/
+**/*.pyc
+
+# Local SQLite databases and environment configuration
+backend/mindful.db
+backend/.env
+
+# Flutter platform-specific local configuration files (if any in root)
+*.iml
+.idea/
+.vscode/
